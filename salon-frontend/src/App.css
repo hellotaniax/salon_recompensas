@@ -1,0 +1,187 @@
+/* Fondo general */
+body {
+  background-color: #ffffff; /* fondo blanco */
+  color: #121212; /* texto principal oscuro */
+  font-family: "Poppins", sans-serif;
+}
+
+/* Contenedor principal */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+  background-color: #ffffff;
+  color: #121212;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Títulos */
+h1, h2 {
+  text-align: center;
+  color: #efb810; /* dorado elegante */
+  margin-bottom: 20px;
+}
+
+/* Formularios */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+input, select {
+  padding: 10px;
+  border: 2px solid #efb810; /* borde dorado */
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #ffffff; /* fondo blanco */
+  color: #121212; /* texto negro */
+}
+
+input::placeholder {
+  color: #888888; /* placeholder gris */
+}
+
+/* Botones */
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #121212; /* botón negro */
+  color: #efb810; /* texto dorado */
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background-color: #efb810; /* dorado */
+  color: #121212; /* texto negro */
+  transform: scale(1.05);
+}
+
+/* Mensajes */
+p.success {
+  color: #32cd32; /* verde brillante */
+  font-weight: bold;
+  text-align: center;
+}
+
+p.error {
+  color: #ff4d4d; /* rojo */
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Tablas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #121212; /* borde negro */
+  padding: 8px;
+  text-align: center;
+}
+
+th {
+  background-color: #efb810;
+  color: #121212;
+}
+
+tr:nth-child(even) {
+  background-color: #f4f4f4; /* filas alternadas claras */
+}
+
+tr:hover {
+  background-color: #ffe680; /* dorado claro al pasar el mouse */
+}
+
+/* Paneles de administración */
+.admin-container {
+  background-color: #f9f9f9; /* fondo claro */
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(239, 184, 16, 0.3);
+}
+
+.admin-container h2 {
+  color: #efb810;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.admin-container table th {
+  background-color: #efb810;
+  color: #121212;
+}
+
+.admin-container input, .admin-container select {
+  background-color: #ffffff; /* fondo blanco */
+  border: 2px solid #efb810; /* borde dorado */
+  color: #121212; /* texto negro */
+}
+
+.admin-container button {
+  background-color: #121212; /* botón negro */
+  color: #efb810; /* texto dorado */
+}
+
+.admin-container button:hover {
+  background-color: #efb810;
+  color: #121212;
+}
+
+/* Navegación */
+.nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.nav button {
+  background-color: #121212; /* negro */
+  color: #efb810; /* dorado */
+  border: 2px solid #efb810;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav button:hover {
+  background-color: #efb810; /* dorado */
+  color: #121212; /* negro */
+  transform: scale(1.05);
+}
+
+.nav button.active {
+  background-color: #efb810;
+  color: #121212;
+}
+
+.Toastify__toast--success {
+  background-color: #d4af37; /* dorado */
+  color: #000;
+  font-weight: bold;
+}
+
+.Toastify__toast--error {
+  background-color: #000;
+  color: #fff;
+}
+
+.Toastify__toast--info {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #d4af37;
+}
+
+.Toastify__progress-bar--success {
+  background-color: #fff;
+}
