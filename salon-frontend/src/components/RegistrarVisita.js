@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { toast } from "react-toastify"; // ✅ Importar toast
 
 export default function RegistrarVisita() {
   const [cedula, setCedula] = useState("");
   const [servicios, setServicios] = useState([]);
   const [servicioSeleccionado, setServicioSeleccionado] = useState("");
-  const [mensaje, setMensaje] = useState("");
   const [loading, setLoading] = useState(false);
 
   // Traer servicios al cargar el componente
@@ -16,6 +16,7 @@ export default function RegistrarVisita() {
         setServicios(res.data);
       } catch (err) {
         console.error("Error al traer servicios", err);
+        toast.error("❌ Error al cargar servicios");
       }
     };
     fetchServicios();
@@ -25,7 +26,7 @@ export default function RegistrarVisita() {
     e.preventDefault();
     if (loading) return; // evita doble clic
     if (!cedula || !servicioSeleccionado) {
-      setMensaje("Debe ingresar cédula y seleccionar un servicio");
+      toast.warn("⚠️ Debe ingresar cédula y seleccionar un servicio");
       return;
     }
 
@@ -35,12 +36,16 @@ export default function RegistrarVisita() {
         cliente_cedula: cedula,
         servicio_id: servicioSeleccionado,
       });
-      setMensaje(res.data.mensaje || "Visita registrada correctamente");
+
+      // ✅ Mostrar notificación de éxito
+      toast.success(res.data.mensaje || "✅ Visita registrada correctamente");
+
+      // Limpiar formulario
       setCedula("");
       setServicioSeleccionado("");
     } catch (err) {
       console.error(err);
-      setMensaje(err.response?.data?.mensaje || "Error al registrar visita");
+      toast.error(err.response?.data?.mensaje || "❌ Error al registrar visita");
     } finally {
       setLoading(false);
     }
@@ -72,7 +77,6 @@ export default function RegistrarVisita() {
           {loading ? "Registrando..." : "Registrar Visita"}
         </button>
       </form>
-      {mensaje && <p className={mensaje.includes("Error") ? "error" : "success"}>{mensaje}</p>}
     </div>
   );
 }

@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, NavLink } from "react-router-dom";
 import RegistrarCliente from "./components/RegistrarCliente";
 import ConsultarPuntos from "./components/ConsultarPuntos";
 import RegistrarVisita from "./components/RegistrarVisita";
@@ -9,83 +10,90 @@ import AdminPremios from "./components/AdminPremios";
 import AdminClientes from "./components/AdminClientes";
 import Header from "./layout/Header";
 
+
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 
 function App() {
-  const [vista, setVista] = useState("clientes");
-
   return (
-    <div className="container">
-      <Header />
+    <Router>
+      <div className="container">
+        <Header />
 
-      {/* Navegación */}
-      <nav className="nav">
-        <button
-          className={vista === "clientes" ? "active" : ""}
-          onClick={() => setVista("clientes")}
-        >
-          Clientes
-        </button>
-        <button
-          className={vista === "visitas" ? "active" : ""}
-          onClick={() => setVista("visitas")}
-        >
-          Visitas
-        </button>
-        <button
-          className={vista === "canje" ? "active" : ""}
-          onClick={() => setVista("canje")}
-        >
-          Canjear Premios
-        </button>
-        <button
-          className={vista === "admin" ? "active" : ""}
-          onClick={() => setVista("admin")}
-        >
-          Administración
-        </button>
-      </nav>
+        {/* Navegación con NavLink */}
+        <nav className="nav">
+          <NavLink to="/clientes" className={({ isActive }) => (isActive ? "active" : "")}>
+            Clientes
+          </NavLink>
+          <NavLink to="/visitas" className={({ isActive }) => (isActive ? "active" : "")}>
+            Visitas
+          </NavLink>
+          <NavLink to="/canje" className={({ isActive }) => (isActive ? "active" : "")}>
+            Canjear Premios
+          </NavLink>
+          <NavLink to="/admin" className={({ isActive }) => (isActive ? "active" : "")}>
+            Administración
+          </NavLink>
+        </nav>
 
-      {/* Vistas dinámicas */}
-      <div className="vista">
-        {vista === "clientes" && (
-          <>
-            <RegistrarCliente />
-            <ConsultarPuntos />
-          </>
-        )}
+        {/* Rutas */}
+        <div className="vista">
+          <Routes>
+            <Route
+              path="/clientes"
+              element={
+                <>
+                  <RegistrarCliente />
+                  <ConsultarPuntos />
+                </>
+              }
+            />
+            <Route
+              path="/visitas"
+              element={
+                <>
+                  <RegistrarVisita />
+                  <Historial />
+                </>
+              }
+            />
+            <Route path="/canje" element={<CanjearPremio />} />
+            <Route
+              path="/admin"
+              element={
+                <>
+                  <AdminClientes />
+                  <AdminServicios />
+                  <AdminPremios />
+                </>
+              }
+            />
+            {/* Ruta por defecto */}
+            <Route
+              path="*"
+              element={
+                <>
+                  <RegistrarCliente />
+                  <ConsultarPuntos />
+                </>
+              }
+            />
+          </Routes>
+        </div>
 
-        {vista === "visitas" && (
-          <>
-            <RegistrarVisita />
-            <Historial />
-          </>
-        )}
-
-        {vista === "canje" && <CanjearPremio />}
-
-        {vista === "admin" && (
-          <>
-            <AdminClientes />
-            <AdminServicios />
-            <AdminPremios />
-          </>
-        )}
+        {/* 🔔 Notificaciones */}
+        <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop
+          closeOnClick
+          pauseOnHover
+          theme="colored"
+        />
       </div>
-
-      {/* 🔔 Contenedor global de notificaciones */}
-      <ToastContainer
-        position="top-right"
-        autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop
-        closeOnClick
-        pauseOnHover
-        theme="colored"
-      />
-    </div>
+    </Router>
   );
 }
 
