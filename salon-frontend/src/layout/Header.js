@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-export default function Header() {
+export default function Header({ user, logout }) {
   return (
     <header className="header">
       <motion.img
@@ -12,6 +12,14 @@ export default function Header() {
         transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
       />
       <h1>QUEENS Belleza & Podoestetic - Recompensas</h1>
+      {user && (
+        <button
+          className="logout-btn"
+          onClick={logout}
+        >
+          Cerrar sesión
+        </button>
+      )}
     </header>
   );
 }

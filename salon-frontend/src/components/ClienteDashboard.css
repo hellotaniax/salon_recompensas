@@ -1,0 +1,101 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.dashboard-header {
+  background: linear-gradient(90deg, #efb810, #ffd966);
+  border-radius: 12px;
+  padding: 20px;
+  color: #fff;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cliente-info h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color:#333;
+}
+
+.puntos-acumulados {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.puntos-acumulados .icono {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.premios-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.premio-card {
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  width: 240px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.premio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.premio-icon {
+  font-size: 2rem;
+  color: #efb810;
+  margin-bottom: 10px;
+}
+
+.premio-card h4 {
+  margin: 10px 0;
+  color: #333;
+}
+
+.premio-card p {
+  color: #666;
+  font-size: 0.9rem;
+  min-height: 40px;
+}
+
+.barra-puntos {
+  background-color: #e0e0e0;
+  border-radius: 20px;
+  height: 12px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.barra-progreso {
+  height: 100%;
+  background: linear-gradient(90deg, #efb810, #ffd966);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.puntos-necesarios {
+  font-weight: bold;
+  color: #555;
+}

@@ -1,5 +1,8 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route, NavLink } from "react-router-dom";
+import React, { useState } from "react";
+import { BrowserRouter as Router, Routes, Route, NavLink, Navigate } from "react-router-dom";
+import Header from "./layout/Header";
+import Login from "./components/Login";
+import ClienteDashboard from "./components/ClienteDashboard";
 import RegistrarCliente from "./components/RegistrarCliente";
 import ConsultarPuntos from "./components/ConsultarPuntos";
 import RegistrarVisita from "./components/RegistrarVisita";
@@ -8,81 +11,60 @@ import CanjearPremio from "./components/CanjearPremio";
 import AdminServicios from "./components/AdminServicios";
 import AdminPremios from "./components/AdminPremios";
 import AdminClientes from "./components/AdminClientes";
-import Header from "./layout/Header";
-
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
 
 function App() {
+  const [user, setUser] = useState(null); // { cedula, rol }
+
+  if (!user) {
+    return <Login setUser={setUser} />;
+  }
+
+  const isAdmin = user.rol === "admin";
+
   return (
     <Router>
       <div className="container">
-        <Header />
+        <Header user={user}
+          logout={() => setUser(null)} />
 
-        {/* Navegación con NavLink */}
+        {/* Navegación según rol */}
         <nav className="nav">
-          <NavLink to="/clientes" className={({ isActive }) => (isActive ? "active" : "")}>
-            Clientes
-          </NavLink>
-          <NavLink to="/visitas" className={({ isActive }) => (isActive ? "active" : "")}>
-            Visitas
-          </NavLink>
-          <NavLink to="/canje" className={({ isActive }) => (isActive ? "active" : "")}>
-            Canjear Premios
-          </NavLink>
-          <NavLink to="/admin" className={({ isActive }) => (isActive ? "active" : "")}>
-            Administración
-          </NavLink>
+          {isAdmin ? (
+            <>
+              <NavLink to="/clientes">Clientes</NavLink>
+              <NavLink to="/visitas">Visitas</NavLink>
+              <NavLink to="/canje">Canjear Premios</NavLink>
+              <NavLink to="/admin">Administración</NavLink>
+            </>
+          ) : (
+            <Navigate to="/cliente-dashboard" replace/>
+          )}
         </nav>
 
-        {/* Rutas */}
+        {/* Rutas según rol */}
         <div className="vista">
           <Routes>
-            <Route
-              path="/clientes"
-              element={
-                <>
-                  <RegistrarCliente />
-                  <ConsultarPuntos />
-                </>
-              }
-            />
-            <Route
-              path="/visitas"
-              element={
-                <>
-                  <RegistrarVisita />
-                  <Historial />
-                </>
-              }
-            />
-            <Route path="/canje" element={<CanjearPremio />} />
-            <Route
-              path="/admin"
-              element={
-                <>
-                  <AdminClientes />
-                  <AdminServicios />
-                  <AdminPremios />
-                </>
-              }
-            />
-            {/* Ruta por defecto */}
-            <Route
-              path="*"
-              element={
-                <>
-                  <RegistrarCliente />
-                  <ConsultarPuntos />
-                </>
-              }
-            />
+            {isAdmin ? (
+              <>
+                <Route path="/clientes" element={<><RegistrarCliente /><ConsultarPuntos /></>} />
+                <Route path="/visitas" element={<><RegistrarVisita /><Historial /></>} />
+                <Route path="/canje" element={<CanjearPremio />} />
+                <Route path="/admin" element={<><AdminClientes /><AdminServicios /><AdminPremios /></>} />
+                <Route path="*" element={<><RegistrarCliente /><ConsultarPuntos /></>} />
+              </>
+            ) : (
+              <>
+                <Route path="/cliente-dashboard" element={<ClienteDashboard cedula={user.cedula} />} />
+                <Route path="*" element={<ClienteDashboard cedula={user.cedula} />} />
+              </>
+            )}
           </Routes>
         </div>
 
-        {/* 🔔 Notificaciones */}
         <ToastContainer
           position="top-right"
           autoClose={3000}

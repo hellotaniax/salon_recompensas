@@ -242,3 +242,34 @@ app.delete("/clientes/:cedula", async (req, res) => {
   }
 });
 
+// Login por cédula
+app.get('/login/:cedula', async (req, res) => {
+    const cedula = req.params.cedula;
+    try {
+        // Verificar si es admin
+        const adminCheck = await pool.query(
+            "SELECT * FROM Admins WHERE cedula = $1",
+            [cedula]
+        );
+        if (adminCheck.rows.length > 0) {
+            return res.json({ rol: "admin", cedula });
+        }
+
+        // Verificar si es cliente
+        const clienteCheck = await pool.query(
+            "SELECT * FROM Clientes WHERE cedula = $1",
+            [cedula]
+        );
+        if (clienteCheck.rows.length > 0) {
+            return res.json({ rol: "cliente", cedula });
+        }
+
+        // Usuario no encontrado
+        res.status(404).json({ error: "Usuario no encontrado" });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: "Error en login" });
+    }
+});
+
+

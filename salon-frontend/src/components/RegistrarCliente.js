@@ -28,7 +28,7 @@ export default function RegistrarCliente() {
   };
 
   return (
-    <div className="card">
+    <div className="admin-container">
       <h2>Registrar Cliente</h2>
       <form onSubmit={handleSubmit} className="form">
         <input

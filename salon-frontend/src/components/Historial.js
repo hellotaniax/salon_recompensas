@@ -17,7 +17,7 @@ export default function Historial() {
   };
 
   return (
-    <div>
+    <div className = "admin-container">
       <h2>Historial de Visitas</h2>
       <form onSubmit={handleSubmit}>
         <input placeholder="Cédula del cliente" value={cedula} onChange={e => setCedula(e.target.value)} required />

@@ -16,7 +16,7 @@ export default function ConsultarPuntos() {
   };
 
   return (
-    <div>
+    <div className = "admin-container">
       <h2>Consultar Puntos</h2>
       <form onSubmit={handleSubmit}>
         <input placeholder="Cédula" value={cedula} onChange={e => setCedula(e.target.value)} required />
