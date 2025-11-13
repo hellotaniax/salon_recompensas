@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 export default function AdminClientes() {
+  const API_URL = "http://localhost:3000";
   const [clientes, setClientes] = useState([]);
 
   useEffect(() => {
@@ -11,7 +12,7 @@ export default function AdminClientes() {
 
   const fetchClientes = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/clientes");
+      const res = await axios.get(`${API_URL}/clientes`);
       setClientes(res.data);
     } catch (err) {
       console.error(err);
@@ -23,7 +24,7 @@ export default function AdminClientes() {
     if (!window.confirm("¿Seguro que deseas eliminar este cliente?")) return;
 
     try {
-      await axios.delete(`http://localhost:3000/clientes/${cedula}`);
+      await axios.delete(`${API_URL}/clientes/${cedula}`);
       toast.success("✅ Cliente eliminado correctamente");
       fetchClientes(); // refrescar la lista
     } catch (err) {

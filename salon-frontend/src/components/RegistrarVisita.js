@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "react-toastify"; // ✅ Importar toast
 
 export default function RegistrarVisita() {
+  const API_URL = "http://localhost:3000";
   const [cedula, setCedula] = useState("");
   const [servicios, setServicios] = useState([]);
   const [servicioSeleccionado, setServicioSeleccionado] = useState("");
@@ -12,7 +13,7 @@ export default function RegistrarVisita() {
   useEffect(() => {
     const fetchServicios = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/servicios");
+        const res = await axios.get(`${API_URL}/servicios`);
         setServicios(res.data);
       } catch (err) {
         console.error("Error al traer servicios", err);
@@ -32,7 +33,7 @@ export default function RegistrarVisita() {
 
     setLoading(true);
     try {
-      const res = await axios.post("http://localhost:3000/visitas", {
+      const res = await axios.post(`${API_URL}/visitas`, {
         cliente_cedula: cedula,
         servicio_id: servicioSeleccionado,
       });

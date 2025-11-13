@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "react-toastify"; // 👈 importamos Toastify
 
 export default function RegistrarCliente() {
+  const API_URL = "http://localhost:3000";
   const [form, setForm] = useState({
     cedula: "",
     nombre: "",
@@ -16,7 +17,7 @@ export default function RegistrarCliente() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post("http://localhost:3000/clientes", form);
+      const res = await axios.post(`${API_URL}/clientes`, form);
       toast.success(res.data.mensaje || "Cliente registrado con éxito 🎉");
       
       // Limpiar formulario

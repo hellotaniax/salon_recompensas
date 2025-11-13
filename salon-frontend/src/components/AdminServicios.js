@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 export default function AdminServicios() {
+  const API_URL = "http://localhost:3000";
   const [servicios, setServicios] = useState([]);
   const [form, setForm] = useState({ nombre: "", precio: "", duracion: "", descripcion: "" });
   const [editarId, setEditarId] = useState(null);
@@ -13,7 +14,7 @@ export default function AdminServicios() {
 
   const fetchServicios = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/servicios");
+      const res = await axios.get(`${API_URL}/servicios`);
       setServicios(res.data);
     } catch (err) {
       console.error(err);
@@ -27,10 +28,10 @@ export default function AdminServicios() {
     e.preventDefault();
     try {
       if (editarId) {
-        await axios.put(`http://localhost:3000/servicios/${editarId}`, form);
+        await axios.put(`${API_URL}/servicios/${editarId}`, form);
         toast.success("✅ Servicio actualizado correctamente");
       } else {
-        await axios.post("http://localhost:3000/servicios", form);
+        await axios.post(`${API_URL}/servicios`, form);
         toast.success("✅ Servicio creado correctamente");
       }
       setForm({ nombre: "", precio: "", duracion: "", descripcion: "" });
@@ -50,7 +51,7 @@ export default function AdminServicios() {
   const handleEliminar = async (id) => {
     if (!window.confirm("¿Seguro que deseas eliminar este servicio?")) return;
     try {
-      await axios.delete(`http://localhost:3000/servicios/${id}`);
+      await axios.delete(`${API_URL}/servicios/${id}`);
       toast.success("✅ Servicio eliminado correctamente");
       fetchServicios();
     } catch (err) {

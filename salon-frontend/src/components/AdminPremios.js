@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 export default function AdminPremios() {
+  const API_URL = "http://localhost:3000";
   const [premios, setPremios] = useState([]);
   const [form, setForm] = useState({ nombre: "", descripcion: "", puntos_requeridos: "", tipo: "", valor: "" });
   const [editarId, setEditarId] = useState(null);
@@ -13,7 +14,7 @@ export default function AdminPremios() {
 
   const fetchPremios = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/premios");
+      const res = await axios.get(`${API_URL}/premios`);
       setPremios(res.data);
     } catch (err) {
       console.error(err);
@@ -27,10 +28,10 @@ export default function AdminPremios() {
     e.preventDefault();
     try {
       if (editarId) {
-        await axios.put(`http://localhost:3000/premios/${editarId}`, form);
+        await axios.put(`${API_URL}/premios/${editarId}`, form);
         toast.success("✅ Premio actualizado correctamente");
       } else {
-        await axios.post("http://localhost:3000/premios", form);
+        await axios.post(`${API_URL}/premios`, form);
         toast.success("✅ Premio creado correctamente");
       }
       setForm({ nombre: "", descripcion: "", puntos_requeridos: "", tipo: "", valor: "" });
@@ -50,7 +51,7 @@ export default function AdminPremios() {
   const handleEliminar = async (id) => {
     if (!window.confirm("¿Seguro que deseas eliminar este premio?")) return;
     try {
-      await axios.delete(`http://localhost:3000/premios/${id}`);
+      await axios.delete(`${API_URL}/premios/${id}`);
       toast.success("✅ Premio eliminado correctamente");
       fetchPremios();
     } catch (err) {

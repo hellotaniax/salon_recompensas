@@ -3,6 +3,7 @@ import "./Login.css";
 
 
 function Login({ setUser }) {
+  const API_URL = "http://localhost:3000";
   const [cedula, setCedula] = useState("");
   const [error, setError] = useState("");
 
@@ -11,7 +12,7 @@ function Login({ setUser }) {
     if (!cedula) return setError("Ingresa tu cédula");
 
     try {
-      const res = await fetch(`http://localhost:3000/login/${cedula}`);
+      const res = await fetch(`${API_URL}/login/${cedula}`);
       if (!res.ok) throw new Error("Usuario no encontrado");
       const data = await res.json();
       setUser({ cedula: data.cedula, rol: data.rol });

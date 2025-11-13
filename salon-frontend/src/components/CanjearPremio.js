@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 export default function CanjearPremio() {
+  const API_URL = "http://localhost:3000";
   const [cedula, setCedula] = useState("");
   const [premios, setPremios] = useState([]);
   const [premioSeleccionado, setPremioSeleccionado] = useState("");
@@ -11,7 +12,7 @@ export default function CanjearPremio() {
   useEffect(() => {
     const fetchPremios = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/premios");
+        const res = await axios.get(`${API_URL}/premios`);
         setPremios(res.data);
       } catch (err) {
         console.error("Error al traer premios", err);
@@ -31,7 +32,7 @@ export default function CanjearPremio() {
 
     try {
       const res = await axios.post(
-        `http://localhost:3000/clientes/${cedula}/canjear/${premioSeleccionado}`
+        `${API_URL}/clientes/${cedula}/canjear/${premioSeleccionado}`
       );
       toast.success(res.data.mensaje || "✅ Premio canjeado correctamente");
       setCedula("");

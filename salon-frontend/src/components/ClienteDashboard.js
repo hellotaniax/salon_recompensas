@@ -3,16 +3,17 @@ import { FaGift, FaStar } from "react-icons/fa";
 import "./ClienteDashboard.css";
 
 function ClienteDashboard({ cedula }) {
+  const API_URL = "http://localhost:3000";
   const [premios, setPremios] = useState([]);
   const [puntos, setPuntos] = useState(0);
 
   useEffect(() => {
-    fetch("http://localhost:3000/premios")
+    fetch(`${API_URL}/premios`)
       .then((res) => res.json())
       .then((data) => setPremios(data))
       .catch((err) => console.error(err));
 
-    fetch(`http://localhost:3000/clientes/${cedula}/puntos`)
+    fetch(`${API_URL}/clientes/${cedula}/puntos`)
       .then((res) => res.json())
       .then((data) => setPuntos(data.puntos_acumulados))
       .catch((err) => console.error(err));
